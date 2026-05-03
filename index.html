@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>مواد السمستر الأول</title>
+  <style>
+    body { font-family: Tahoma; background:#f4f6f9; margin:0; text-align:center; }
+    header {
+      background:#1e3a8a; color:#fff; padding:20px;
+      animation: fadeInDown 1.5s ease-in-out;
+    }
+    header img {
+      height:70px; vertical-align:middle; margin:0 10px;
+    }
+    header h1 {
+      display:inline-block; margin-left:15px;
+    }
+    .cards { display:flex; gap:20px; flex-wrap:wrap; justify-content:center; margin:30px; }
+    .card {
+      background:#fff; border:1px solid #ddd; border-radius:8px;
+      padding:20px; width:220px;
+      box-shadow:0 2px 5px rgba(0,0,0,0.1);
+      cursor:pointer; transition:0.3s;
+    }
+    .card:hover { transform:translateY(-10px); box-shadow:0 5px 15px rgba(0,0,0,0.2); }
+    .options, .lectures {
+      display:none; margin-top:20px; animation: slideDown 0.5s ease-in-out;
+    }
+    .option {
+      background:#eee; padding:10px; margin:10px; border-radius:5px;
+      cursor:pointer; display:inline-block; transition:0.3s;
+    }
+    .option:hover { transform:scale(1.05); background:#ddd; }
+    ul { list-style-type: square; text-align:left; display:inline-block; }
+    ul li { margin:5px 0; }
+    footer { background:#1e3a8a; color:#fff; padding:10px; margin-top:30px; }
+    @keyframes fadeInDown { from {opacity:0; transform:translateY(-30px);} to {opacity:1; transform:translateY(0);} }
+    @keyframes slideDown { from {opacity:0; transform:translateY(-20px);} to {opacity:1; transform:translateY(0);} }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="images/logo.png" alt="شعار Batch 12">
+    <h1>مواد السمستر الأول - كلية الصيدلة دفعة 12</h1>
+    <p>مرجع المحاضرات</p>
+  </header>
+
+  <!-- الكورسات -->
+  <div class="cards">
+    <div class="card" onclick="toggleOptions('applied-physics')">Applied Physics</div>
+    <div class="card" onclick="toggleOptions('computer-skills')">Computer Skills</div>
+    <div class="card" onclick="toggleOptions('english-language')">English Language</div>
+    <div class="card" onclick="toggleOptions('general-chemistry')">General Chemistry</div>
+    <div class="card" onclick="toggleOptions('mathematical')">Mathematical</div>
+  </div>
+
+  <!-- Applied Physics -->
+  <div id="applied-physics" class="options">
+    <div class="option" onclick="toggleLectures('applied-physics-lectures')">📂 المحاضرات (PDF)</div>
+  </div>
+  <div id="applied-physics-lectures" class="lectures">
+    <h3>محاضرات Applied Physics</h3>
+    <ul>
+      <li><a href="lectures/introdaction2(1).pptx">Lecture 1</a></li>
+      <li><a href="lectures/Fluids properties(3).pptx">Lecture 2</a></li>
+      <li><a href="lectures/Geometrical Optics.pptx">Lecture 3</a></li>
+      <!-- باقي المحاضرات -->
+    </ul>
+  </div>
+
+  <!-- Computer Skills -->
+  <div id="computer-skills" class="options">
+    <div class="option" onclick="toggleLectures('computer-skills-lectures')">📂 المحاضرات (PDF)</div>
+  </div>
+  <div id="computer-skills-lectures" class="lectures">
+    <h3>محاضرات Computer Skills</h3>
+    <ul>
+      <li><a href="lectures/lec1.pptx">Lecture 1</a></li>
+      <li><a href="lectures/lec2.pptx">Lecture 2</a></li>
+      <li><a href="lectures/lec3.pptx">Lecture 3</a></li>
+      <!-- باقي المحاضرات -->
+    </ul>
+  </div>
+
+  <!-- English Language -->
+  <div id="english-language" class="options">
+    <div class="option" onclick="toggleLectures('english-language-lectures')">📂 المحاضرات (PDF)</div>
+  </div>
+  <div id="english-language-lectures" class="lectures">
+    <h3>محاضرات English Language</h3>
+    <ul>
+      <li><a href="lectures/New_Headway_Beginner.pdf">تحميل الكتاب</a></li>
+      <li><a href="lectures/unit1.zip">Unit 1</a></li>
+      <!-- باقي الوحدات -->
+    </ul>
+  </div>
+
+  <!-- General Chemistry -->
+  <div id="general-chemistry" class="options">
+    <div class="option" onclick="toggleLectures('general-chemistry-lectures')">📂 المحاضرات (PDF)</div>
+  </div>
+  <div id="general-chemistry-lectures" class="lectures">
+    <h3>محاضرات General Chemistry</h3>
+    <ul>
+      <li><a href="lectures/المحاضرة الاولى الجزء الأول.pptx">Lecture 1</a></li>
+      <li><a href="lectures/المحاضرة الثانية.pptx">Lecture 2</a></li>
+      <!-- باقي المحاضرات -->
+    </ul>
+  </div>
+
+  <!-- Mathematical -->
+  <div id="mathematical" class="options">
+    <div class="option" onclick="toggleLectures('mathematical-lectures')">📂 المحاضرات (PDF)</div>
+  </div>
+  <div id="mathematical-lectures" class="lectures">
+    <h3>محاضرات Mathematical</h3>
+    <ul>
+      <li><a href="lectures/Mathematics sheet 1.pdf">Lecture 1</a></li>
+      <li><a href="lectures/Mathematics sheet 2.pdf">Lecture 2</a></li>
+      <!-- باقي المحاضرات -->
+    </ul>
+  </div>
+
+  <footer>
+    <p>© 2026 جميع الحقوق محفوظة</p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    function toggleOptions(id) {
+      const section = document.getElementById(id);
+      if (section.style.display === "block") {
+        section.style.display = "none";
+      } else {
+        document.querySelectorAll('.options').forEach(opt => opt.style.display = 'none');
+        document.querySelectorAll('.lectures').forEach(opt => opt.style.display = 'none');
+        section.style.display = "block";
+      }
+    }
+
+    function toggleLectures(id) {
+      const section = document.getElementById(id);
+      if (section.style.display === "block") {
+        section.style.display = "none";
+      } else {
+        document.querySelectorAll('.lectures').forEach(opt => opt.style.display = 'none');
+        section.style.display = "block";
+      }
+    }
+  </script>
+</body>
+</html>
